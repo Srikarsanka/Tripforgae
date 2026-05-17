@@ -1,0 +1,260 @@
+<div id="login-page">
+
+      <!-- ══════════ AMBIENT BACKGROUND ELEMENTS ══════════ -->
+      <div class="glow-blob blob-1"></div>
+      <div class="glow-blob blob-2"></div>
+      <div class="glow-blob blob-3"></div>
+      <div class="glow-blob blob-4"></div>
+
+      <!-- Floating Particles -->
+      <div class="particle p1"></div>
+      <div class="particle p2"></div>
+      <div class="particle p3"></div>
+      <div class="particle p4"></div>
+      <div class="particle p5"></div>
+
+      <!-- Animated Airplane Route -->
+      <svg class="airplane-route" viewBox="0 0 1200 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="route-path" d="M -50,200 Q 200,40 450,130 Q 700,220 950,60 T 1250,30" fill="none"
+                  stroke="#F5C518" stroke-width="2.5" stroke-dasharray="14,8" opacity="0.6" />
+            <!-- Glowing nodes -->
+            <circle cx="200" cy="88" r="6" fill="#F5C518" opacity="0.5" class="glow-node" />
+            <circle cx="200" cy="88" r="12" fill="none" stroke="#F5C518" stroke-width="1" opacity="0.2"
+                  class="glow-ring" />
+            <circle cx="450" cy="130" r="5" fill="#F5C518" opacity="0.4" class="glow-node" />
+            <circle cx="450" cy="130" r="10" fill="none" stroke="#F5C518" stroke-width="1" opacity="0.15"
+                  class="glow-ring" />
+            <circle cx="700" cy="100" r="6" fill="#F5C518" opacity="0.45" class="glow-node" />
+            <circle cx="700" cy="100" r="12" fill="none" stroke="#F5C518" stroke-width="1" opacity="0.2"
+                  class="glow-ring" />
+            <circle cx="950" cy="60" r="5" fill="#F5C518" opacity="0.35" class="glow-node" />
+            <!-- Animated Airplane -->
+            <g class="flying-plane">
+                  <g transform="rotate(-15) scale(1.8)">
+                        <path d="M0 0L-6 4L-2 0L-6 -4Z M-2 0L-10 3L-10 -3Z M-4 1.5L-7 4L-7 2Z M-4 -1.5L-7 -4L-7 -2Z"
+                              fill="#0F4C5C" transform="scale(-1,1)" />
+                  </g>
+            </g>
+      </svg>
+
+      <!-- City Skyline -->
+      <!-- <svg class="city-skyline" viewBox="0 0 2000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="sky-half">
+                  <path d="M0,200 L0,150 L60,150 L60,100 L130,100 L130,130 L190,130 L190,55 L250,55 L250,110 L310,110 L310,38 L390,38 L390,140 L460,140 L460,78 L530,78 L530,120 L590,120 L590,28 L670,28 L670,88 L740,88 L740,140 L810,140 L810,68 L890,68 L890,120 L960,120 L960,158 L1000,158 L1000,200 Z"
+                        fill="#0F4C5C" opacity="0.08" />
+                  <path d="M0,200 L0,178 L85,178 L85,118 L155,118 L155,158 L225,158 L225,88 L295,88 L295,148 L355,148 L355,68 L425,68 L425,168 L485,168 L485,98 L555,98 L555,138 L625,138 L625,28 L685,28 L685,108 L755,108 L755,38 L825,38 L825,88 L895,88 L895,48 L965,48 L965,108 L1000,108 L1000,200 Z"
+                        fill="#0F4C5C" />
+                  <g fill="#0F4C5C">
+                        <rect x="80" y="98" width="82" height="102" />
+                        <rect x="96" y="68" width="50" height="30" />
+                        <rect x="113" y="38" width="16" height="30" />
+                        <rect x="120" y="8" width="3" height="30" />
+                  </g>
+                  <g fill="#0F4C5C">
+                        <rect x="783" y="88" width="62" height="112" />
+                        <rect x="794" y="58" width="40" height="30" />
+                        <rect x="805" y="28" width="18" height="30" />
+                        <rect x="813" y="4" width="3" height="24" />
+                  </g>
+                  <g fill="#0F4C5C">
+                        <rect x="882" y="118" width="82" height="82" />
+                        <rect x="893" y="88" width="60" height="30" />
+                        <polygon points="893,88 923,50 953,88" />
+                  </g>
+                  <g fill="#F5C518">
+                        <rect x="97" y="78" width="11" height="14" />
+                        <rect x="125" y="78" width="11" height="14" />
+                        <rect x="89" y="118" width="14" height="18" />
+                        <rect x="111" y="118" width="14" height="18" />
+                        <rect x="133" y="118" width="14" height="18" />
+                        <rect x="89" y="148" width="14" height="18" />
+                        <rect x="111" y="148" width="14" height="18" />
+                        <rect x="133" y="148" width="14" height="18" />
+                        <rect x="797" y="68" width="10" height="14" />
+                        <rect x="817" y="68" width="10" height="14" />
+                        <rect x="793" y="108" width="14" height="18" />
+                        <rect x="815" y="108" width="14" height="18" />
+                        <rect x="793" y="138" width="14" height="18" />
+                        <rect x="815" y="138" width="14" height="18" />
+                        <rect x="903" y="98" width="14" height="14" />
+                        <rect x="927" y="98" width="14" height="14" />
+                        <rect x="893" y="138" width="14" height="18" />
+                        <rect x="917" y="138" width="14" height="18" />
+                        <rect x="941" y="138" width="14" height="18" />
+                        <rect x="250" y="108" width="14" height="14" />
+                        <rect x="268" y="108" width="14" height="14" />
+                        <rect x="645" y="68" width="14" height="18" />
+                        <rect x="668" y="68" width="14" height="18" />
+                        <rect x="645" y="98" width="14" height="18" />
+                        <rect x="668" y="98" width="14" height="18" />
+                  </g>
+            </g>
+            <use href="#sky-half" x="1000" y="0" />
+      </svg> -->
+
+
+      <!-- ══════════ LEFT PANEL ══════════ -->
+      <div id="login-left">
+
+            <!-- Watermarks -->
+            <svg class="world-map-bg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M80,200 Q160,120 240,180 T400,160 M500,100 Q580,50 660,110 T820,100 M100,350 Q180,280 260,340 T440,340 M560,300 Q640,250 720,310 T880,300"
+                        fill="none" stroke="#0F4C5C" stroke-width="1.5" opacity="0.06" />
+            </svg>
+
+            <svg class="clouds-bg" viewBox="0 0 200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 45 Q35 28 55 38 Q72 22 92 38 Q110 38 102 52 Q108 68 88 64 L35 64 Q12 64 20 45 Z"
+                        fill="#0F4C5C" opacity="0.035" />
+                  <path d="M130 60 Q145 45 160 55 Q175 42 188 55 Q200 55 196 67 Q200 78 186 75 L138 75 Q124 75 130 60 Z"
+                        fill="#F5C518" opacity="0.05" />
+            </svg>
+
+            <!-- Floating Balloons -->
+            <svg class="balloon balloon-1" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="40" cy="45" rx="28" ry="38" fill="#0F4C5C" />
+                  <path d="M40,7 Q20,25 20,45 Q20,70 40,83 Q60,70 60,45 Q60,25 40,7" fill="#F5C518" opacity="0.5" />
+                  <line x1="40" y1="83" x2="40" y2="100" stroke="#0F4C5C" stroke-width="1.5" />
+                  <rect x="32" y="100" width="16" height="10" rx="3" fill="#F5C518" />
+            </svg>
+            <svg class="balloon balloon-2" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="30" cy="32" rx="20" ry="27" fill="#2E7D32" />
+                  <path d="M30,5 Q14,18 14,32 Q14,52 30,59 Q46,52 46,32 Q46,18 30,5" fill="#F5C518" opacity="0.4" />
+                  <line x1="30" y1="59" x2="30" y2="72" stroke="#2E7D32" stroke-width="1.2" />
+                  <rect x="23" y="72" width="14" height="8" rx="2" fill="#F5C518" />
+            </svg>
+            <svg class="balloon balloon-3" viewBox="0 0 50 75" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="25" cy="26" rx="16" ry="22" fill="#0F4C5C" opacity="0.5" />
+                  <path d="M25,4 Q13,14 13,26 Q13,42 25,48 Q37,42 37,26 Q37,14 25,4" fill="#F5C518" opacity="0.3" />
+                  <line x1="25" y1="48" x2="25" y2="58" stroke="#0F4C5C" stroke-width="1" opacity="0.5" />
+                  <rect x="20" y="58" width="10" height="6" rx="2" fill="#F5C518" opacity="0.5" />
+            </svg>
+
+            <!-- Travel Illustration Image -->
+            <div class="illustration-wrap">
+                  <img src="travel-illustration.png" alt="Travel landmarks" class="illustration-img" />
+            </div>
+
+            <!-- Hero Content -->
+            <div class="hero-wrapper">
+                  <div class="brand-header">
+                        <img src="https://res.cloudinary.com/djha4r2ys/image/upload/v1778953491/17b98b42-1dcc-4c6e-b600-2d2ee28c29f6-removebg-preview_rkekpt.png"
+                              alt="TripForge" class="brand-logo" />
+                  </div>
+
+                  <div class="hero-content">
+                        <div class="badge-pill">
+                              <span class="badge-dot"></span>
+                              AI‑Powered Travel Planning
+                        </div>
+                        <h1 class="hero-title">Welcome back to<br>your <span class="accent">journeys.</span></h1>
+                        <p class="hero-subtitle">Log in to pick up where you left off — your next adventure is just a
+                              click away.</p>
+                  </div>
+            </div>
+
+
+
+
+            <!-- AI Suggestion Widget -->
+
+
+
+            <!-- Trust Badge -->
+            <!-- <div class="trust-strip">
+                  <div class="trust-avatars">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=40&q=80"
+                              alt="User" />
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=40&q=80"
+                              alt="User" />
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=40&q=80"
+                              alt="User" />
+                  </div>
+                  <div class="trust-info">
+                        <strong>Trusted by 25,000+ travelers</strong>
+                        <span>Join them and start your journey today!</span>
+                  </div>
+                  <span class="trust-quote">"</span>
+            </div> -->
+      </div>
+
+
+      <!-- ══════════ RIGHT PANEL ══════════ -->
+      <div id="login-right">
+            <!-- Background glow behind form -->
+            <div class="form-glow"></div>
+            <div class="form-container">
+                  <div class="form-header">
+                        <h2>Welcome back 👋</h2>
+                        <p class="form-subtitle">Login to your account and continue your journey with TripForge.</p>
+                  </div>
+
+                  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                        <div class="input-group">
+                              <label for="login-email">Email Address</label>
+                              <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                          stroke-width="2">
+                                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                    <input type="email" id="login-email" formControlName="email"
+                                          placeholder="john&#64;example.com" />
+                              </div>
+                              @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                              <span class="error-msg">A valid email is required</span>
+                              }
+                        </div>
+
+                        <div class="input-group">
+                              <label for="login-password">Password</label>
+                              <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                          stroke-width="2">
+                                          <rect x="3" y="11" width="18" height="11" rx="2" />
+                                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <input [type]="showPassword ? 'text' : 'password'" id="login-password"
+                                          formControlName="password" placeholder="••••••••" />
+                                    <button type="button" class="eye-toggle" (click)="showPassword = !showPassword">
+                                          @if (showPassword) {
+                                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                          </svg>
+                                          } @else {
+                                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path
+                                                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                                <line x1="1" y1="1" x2="23" y2="23" />
+                                          </svg>
+                                          }
+                                    </button>
+                              </div>
+                              @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                              <span class="error-msg">Password must be at least 6 characters</span>
+                              }
+                        </div>
+
+                        <div class="form-options">
+                              <label class="checkbox-wrap">
+                                    <input type="checkbox" />
+                                    <span class="custom-check"></span>
+                                    Remember me
+                              </label>
+                              <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary" [disabled]="loginForm.invalid">
+                              <span class="btn-shine"></span>
+                              Login
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                              </svg>
+                        </button>
+                  </form>
+
+                  <p class="switch-link">Don't have an account? <a routerLink="/register">Sign up</a></p>
+            </div>
+      </div>
+
+</div>

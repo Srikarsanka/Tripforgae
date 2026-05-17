@@ -1,0 +1,242 @@
+<div id="main">
+
+  <!-- ═══════════════════════ FULL-SCREEN GRAPHICS ═══════════════════════ -->
+  <!-- Airplane Route (Full Screen, Left to Right Curve) -->
+  <svg class="airplane-graphic-full" viewBox="0 0 1000 200" preserveAspectRatio="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <!-- Smooth continuous flight path -->
+    <path d="M -50,180 Q 250,50 500,120 T 1050,40" fill="none" stroke="#F5C518" stroke-width="2.5"
+      stroke-dasharray="12,8" opacity="0.8" />
+    <!-- Glowing dots on path -->
+    <circle cx="200" cy="98" r="5" fill="#F5C518" opacity="0.6" />
+    <circle cx="500" cy="120" r="4" fill="#F5C518" opacity="0.4" />
+    <circle cx="800" cy="80" r="5" fill="#F5C518" opacity="0.5" />
+    <!-- Airplane -->
+    <g transform="translate(850, 70) rotate(-15) scale(1.6)">
+      <path d="M0 0L-6 4L-2 0L-6 -4Z M-2 0L-10 3L-10 -3Z M-4 1.5L-7 4L-7 2Z M-4 -1.5L-7 -4L-7 -2Z" fill="#0F4C5C"
+        transform="scale(-1,1)" />
+    </g>
+  </svg>
+
+  <!-- Extended City Skyline (Full Screen Bottom) -->
+  <svg class="city-skyline-full" viewBox="0 0 2000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g id="skyline-half">
+      <!-- Background silhouette -->
+      <path
+        d="M0,200 L0,150 L60,150 L60,100 L130,100 L130,130 L190,130 L190,55 L250,55 L250,110 L310,110 L310,38 L390,38 L390,140 L460,140 L460,78 L530,78 L530,120 L590,120 L590,28 L670,28 L670,88 L740,88 L740,140 L810,140 L810,68 L890,68 L890,120 L960,120 L960,158 L1000,158 L1000,200 Z"
+        fill="#0F4C5C" opacity="0.08" />
+      <!-- Main skyline -->
+      <path
+        d="M0,200 L0,178 L85,178 L85,118 L155,118 L155,158 L225,158 L225,88 L295,88 L295,148 L355,148 L355,68 L425,68 L425,168 L485,168 L485,98 L555,98 L555,138 L625,138 L625,28 L685,28 L685,108 L755,108 L755,38 L825,38 L825,88 L895,88 L895,48 L965,48 L965,108 L1000,108 L1000,200 Z"
+        fill="#0F4C5C" />
+      <!-- Prominent left tower -->
+      <g fill="#0F4C5C">
+        <rect x="80" y="98" width="82" height="102" />
+        <rect x="96" y="68" width="50" height="30" />
+        <rect x="113" y="38" width="16" height="30" />
+        <rect x="120" y="8" width="3" height="30" />
+      </g>
+      <!-- Center green tower -->
+      <g fill="#2E7D32">
+        <rect x="448" y="108" width="72" height="92" />
+        <rect x="460" y="78" width="48" height="30" />
+        <polygon points="460,78 484,48 508,78" />
+      </g>
+      <!-- Right tower 1 -->
+      <g fill="#0F4C5C">
+        <rect x="783" y="88" width="62" height="112" />
+        <rect x="794" y="58" width="40" height="30" />
+        <rect x="805" y="28" width="18" height="30" />
+        <rect x="813" y="4" width="3" height="24" />
+      </g>
+      <!-- Right tower 2 -->
+      <g fill="#0F4C5C">
+        <rect x="882" y="118" width="82" height="82" />
+        <rect x="893" y="88" width="60" height="30" />
+        <polygon points="893,88 923,50 953,88" />
+      </g>
+      <!-- Windows -->
+      <g fill="#F5C518">
+        <rect x="97" y="78" width="11" height="14" />
+        <rect x="125" y="78" width="11" height="14" />
+        <rect x="89" y="118" width="14" height="18" />
+        <rect x="111" y="118" width="14" height="18" />
+        <rect x="133" y="118" width="14" height="18" />
+        <rect x="89" y="148" width="14" height="18" />
+        <rect x="111" y="148" width="14" height="18" />
+        <rect x="133" y="148" width="14" height="18" />
+        <rect x="463" y="118" width="14" height="18" />
+        <rect x="487" y="118" width="14" height="18" />
+        <rect x="463" y="148" width="14" height="18" />
+        <rect x="487" y="148" width="14" height="18" />
+        <rect x="797" y="68" width="10" height="14" />
+        <rect x="817" y="68" width="10" height="14" />
+        <rect x="793" y="108" width="14" height="18" />
+        <rect x="815" y="108" width="14" height="18" />
+        <rect x="793" y="138" width="14" height="18" />
+        <rect x="815" y="138" width="14" height="18" />
+        <rect x="903" y="98" width="14" height="14" />
+        <rect x="927" y="98" width="14" height="14" />
+        <rect x="893" y="138" width="14" height="18" />
+        <rect x="917" y="138" width="14" height="18" />
+        <rect x="941" y="138" width="14" height="18" />
+        <rect x="250" y="108" width="14" height="14" />
+        <rect x="268" y="108" width="14" height="14" />
+        <rect x="645" y="68" width="14" height="18" />
+        <rect x="668" y="68" width="14" height="18" />
+        <rect x="645" y="98" width="14" height="18" />
+        <rect x="668" y="98" width="14" height="18" />
+      </g>
+    </g>
+    <!-- Repeat for the right side -->
+    <use href="#skyline-half" x="1000" y="0" />
+  </svg>
+
+
+
+  <!-- ═══════════════════════ LEFT PANEL ═══════════════════════ -->
+  <div id="reg-left">
+    <!-- World Map Watermark -->
+    <svg class="world-map-bg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M80,200 Q160,120 240,180 T400,160 M500,100 Q580,50 660,110 T820,100 M100,350 Q180,280 260,340 T440,340 M560,300 Q640,250 720,310 T880,300"
+        fill="none" stroke="#0F4C5C" stroke-width="1.5" opacity="0.06" />
+    </svg>
+
+    <!-- Clouds -->
+    <svg class="clouds-bg" viewBox="0 0 200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 45 Q35 28 55 38 Q72 22 92 38 Q110 38 102 52 Q108 68 88 64 L35 64 Q12 64 20 45 Z" fill="#0F4C5C"
+        opacity="0.035" />
+      <path d="M130 60 Q145 45 160 55 Q175 42 188 55 Q200 55 196 67 Q200 78 186 75 L138 75 Q124 75 130 60 Z"
+        fill="#F5C518" opacity="0.05" />
+    </svg>
+
+    <!-- Floating Balloons -->
+    <svg class="balloon-graphic balloon-1" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="40" cy="45" rx="28" ry="38" fill="#0F4C5C" />
+      <path d="M40,7 Q20,25 20,45 Q20,70 40,83 Q60,70 60,45 Q60,25 40,7" fill="#F5C518" opacity="0.5" />
+      <line x1="40" y1="83" x2="40" y2="100" stroke="#0F4C5C" stroke-width="1.5" />
+      <rect x="32" y="100" width="16" height="10" rx="3" fill="#F5C518" />
+    </svg>
+
+    <svg class="balloon-graphic balloon-2" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="32" rx="20" ry="27" fill="#2E7D32" />
+      <path d="M30,5 Q14,18 14,32 Q14,52 30,59 Q46,52 46,32 Q46,18 30,5" fill="#F5C518" opacity="0.4" />
+      <line x1="30" y1="59" x2="30" y2="72" stroke="#2E7D32" stroke-width="1.2" />
+      <rect x="23" y="72" width="14" height="8" rx="2" fill="#F5C518" />
+    </svg>
+
+    <!-- Hero Content -->
+    <div class="hero-wrapper">
+      <div class="brand-header">
+        <img
+          src="https://res.cloudinary.com/djha4r2ys/image/upload/v1778953491/17b98b42-1dcc-4c6e-b600-2d2ee28c29f6-removebg-preview_rkekpt.png"
+          alt="TripForge" class="brand-logo-small" />
+      </div>
+
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          AI‑Powered Travel Planning
+        </div>
+        <h1 class="hero-title">Forge unforgettable<br>journeys.</h1>
+        <p class="hero-subtitle">Plan trips, explore destinations, manage budgets, and craft personalized itineraries —
+          effortlessly.</p>
+
+        <button class="btn-hero-primary">Start Exploring ✈</button>
+      </div>
+    </div>
+
+    <!-- Glassmorphism Destination Cards -->
+    <div class="travel-cards-container">
+      <div class="glass-card card-tokyo">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=120&q=80"
+          alt="Tokyo" class="card-thumb" />
+        <div class="card-info">
+          <span class="card-tag">Adventure</span>
+          <h4>Tokyo, Japan</h4>
+          <div class="card-meta">
+            <span>⭐ 4.9</span>
+            <span class="card-price">$$$</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ RIGHT PANEL ═══════════════════════ -->
+  <div id="reg-right">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Create Account</h2>
+        <p class="form-subtitle">Join us and start planning today.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" id="name" formControlName="name" placeholder="John Doe" />
+          </div>
+          @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+          <span class="error-msg">Name is required</span>
+          }
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <input type="email" id="email" formControlName="email" placeholder="john@example.com" />
+          </div>
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          <span class="error-msg">A valid email is required</span>
+          }
+        </div>
+        <div class="input-group">
+          <label for="phone">Phone No</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <input type="tel" id="phone" formControlName="phone" placeholder="9876543210" />
+          </div>
+          @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+            <span class="error-msg">A valid 10-digit phone number is required</span>
+          }
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" id="password" formControlName="password" placeholder="••••••••" />
+          </div>
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          <span class="error-msg">Password must be at least 6 characters</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="registerForm.invalid">
+          Sign Up
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="login-link">Already have an account? <a routerLink="/login">Log in</a></p>
+    </div>
+  </div>
+
+</div>
