@@ -1,0 +1,538 @@
+<header class="navbar" [class.menu-open]="isMenuOpen">
+      <div class="navbar-container">
+            <!-- Logo -->
+            <a routerLink="/" class="navbar-logo" (click)="isMenuOpen = false">
+                  <img src="https://res.cloudinary.com/djha4r2ys/image/upload/v1778953491/17b98b42-1dcc-4c6e-b600-2d2ee28c29f6-removebg-preview_rkekpt.png"
+                        alt="TripForge Logo" />
+
+            </a>
+
+            <!-- Hamburger Toggle Button -->
+            <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen"
+                  aria-label="Toggle navigation menu" [attr.aria-expanded]="isMenuOpen">
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+            </button>
+
+            <!-- Nav Content -->
+            <div class="nav-menu" [class.active]="isMenuOpen">
+                  <ul class="nav-links">
+                        <li><a (click)="scrollToSection('hero'); isMenuOpen = false">Hero</a></li>
+                        <li><a (click)="scrollToSection('features'); isMenuOpen = false">Features</a></li>
+                        <li><a (click)="scrollToSection('how-it-works'); isMenuOpen = false">How It Works</a></li>
+                        <li><a (click)="scrollToSection('about'); isMenuOpen = false">About</a></li>
+                        <li><a (click)="scrollToSection('pricing'); isMenuOpen = false">Pricing</a></li>
+                        <li><a (click)="scrollToSection('contact'); isMenuOpen = false">Contact</a></li>
+                  </ul>
+
+                  <div class="nav-actions">
+                        <a routerLink="/login" class="btn-signin" (click)="isMenuOpen = false">Sign In</a>
+                        <a routerLink="/register" class="btn-signup" (click)="isMenuOpen = false">Sign Up</a>
+                  </div>
+            </div>
+      </div>
+</header>
+
+
+<section id="main" class="hero-section" (mousemove)="onMouseMove($event)">
+      <!-- Cinematic Vignette Overlay -->
+      <div class="hero-vignette"></div>
+
+      <!-- Golden Light Rays -->
+      <div class="hero-light-rays"></div>
+
+      <!-- Floating Dust Particles -->
+      <div class="hero-particles" [style.transform]="getParallaxTransform(0.02)">
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+            <span class="particle p4"></span>
+            <span class="particle p5"></span>
+            <span class="particle p6"></span>
+            <span class="particle p7"></span>
+            <span class="particle p8"></span>
+      </div>
+
+      <!-- Mist/Fog Layer -->
+      <div class="hero-mist"></div>
+
+      <!-- Background Birds -->
+      <div class="hero-bg-birds" [style.transform]="getParallaxTransform(0.03)">
+            <svg class="bird bird-1" width="28" height="10" viewBox="0 0 28 10" fill="none">
+                  <path d="M0 8C4 4 7 2 14 5C21 2 24 4 28 8" stroke="#0B5D5B" stroke-width="1.2" stroke-linecap="round"
+                        fill="none" opacity="0.35" />
+            </svg>
+            <svg class="bird bird-2" width="22" height="8" viewBox="0 0 22 8" fill="none">
+                  <path d="M0 6C3 3 5.5 1.5 11 4C16.5 1.5 19 3 22 6" stroke="#0B5D5B" stroke-width="1"
+                        stroke-linecap="round" fill="none" opacity="0.28" />
+            </svg>
+            <svg class="bird bird-3" width="18" height="7" viewBox="0 0 18 7" fill="none">
+                  <path d="M0 5C2.5 2.5 4.5 1 9 3.5C13.5 1 15.5 2.5 18 5" stroke="#0B5D5B" stroke-width="1"
+                        stroke-linecap="round" fill="none" opacity="0.2" />
+            </svg>
+      </div>
+
+      <!-- Floating Clouds -->
+      <div class="hero-cloud cloud-1" [style.transform]="getParallaxTransform(0.015)"></div>
+      <div class="hero-cloud cloud-2" [style.transform]="getParallaxTransform(0.025)"></div>
+      <div class="hero-cloud cloud-3" [style.transform]="getParallaxTransform(0.01)"></div>
+
+      <div class="hero-container">
+            <!-- LEFT: Text Content -->
+            <div class="hero-left" [style.transform]="getParallaxTransform(-0.01)">
+                  <div class="hero-badge fade-in-up" style="animation-delay: 0.1s;">
+                        <span class="badge-icon">✨</span>
+                        <span class="badge-text">AI-Powered Travel Planning</span>
+                  </div>
+
+                  <h1 class="hero-heading fade-in-up" style="animation-delay: 0.2s;">
+                        Forge unforgettable<br>
+                        <span class="hero-heading-accent">journeys.</span>
+                  </h1>
+
+                  <p class="hero-paragraph fade-in-up" style="animation-delay: 0.3s;">
+                        Plan, collaborate, and experience the world like never before.
+                        AI-powered recommendations, real-time sync, and memories
+                        that last a lifetime.
+                  </p>
+
+                  <div class="hero-cta-group fade-in-up" style="animation-delay: 0.4s;">
+                        <a routerLink="/register" class="hero-btn-primary">
+                              <span class="btn-text">Start Planning Now</span>
+                              <span class="btn-arrow">→</span>
+                              <span class="btn-glow"></span>
+                        </a>
+                        <a href="#features" class="hero-btn-secondary">
+                              <span class="btn-text">Watch Demo</span>
+                              <span class="btn-play">▶</span>
+                        </a>
+                  </div>
+            </div>
+
+            <!-- RIGHT: Floating Visual Elements -->
+            <div class="hero-right" [style.transform]="getParallaxTransform(0.02)">
+                  <!-- Airplane Dashed Path SVG -->
+                  <svg class="airplane-path" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="plane-trail" d="M20 180 C80 120, 150 60, 220 90 S340 40, 380 20" stroke="#F4B52D"
+                              stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round" fill="none" />
+                  </svg>
+
+                  <!-- Airplane Icon -->
+                  <div class="airplane-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#F4B52D">
+                              <path
+                                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                        </svg>
+                  </div>
+
+                  <!-- Tokyo Travel Card -->
+                  <div class="hero-float-card travel-card" [style.transform]="getParallaxTransform(0.04)">
+                        <div class="travel-card-img">
+                              <img src="https://res.cloudinary.com/djha4r2ys/image/upload/v1779116110/e793a893-5f10-4512-96c7-c502b717d17d_vcyqgc.png"
+                                    alt="Tokyo" />
+                        </div>
+                        <div class="travel-card-info">
+                              <h4>Tokyo, Japan</h4>
+                              <div class="travel-card-meta">
+                                    <span class="star">⭐</span>
+                                    <span>4.9</span>
+                                    <span class="price">$$$</span>
+                              </div>
+                        </div>
+                  </div>
+
+
+                  <!-- Hot Air Balloons -->
+                  <div class="balloon balloon-1" [style.transform]="getParallaxTransform(0.03)">
+                        <svg width="48" height="64" viewBox="0 0 48 64" fill="none">
+                              <ellipse cx="24" cy="22" rx="18" ry="22" fill="#F4B52D" />
+                              <ellipse cx="24" cy="22" rx="10" ry="22" fill="#E5A020" opacity="0.4" />
+                              <rect x="20" y="42" width="8" height="4" rx="1" fill="#8B6914" />
+                              <line x1="20" y1="44" x2="16" y2="54" stroke="#8B6914" stroke-width="1" />
+                              <line x1="28" y1="44" x2="32" y2="54" stroke="#8B6914" stroke-width="1" />
+                              <rect x="14" y="54" width="20" height="8" rx="2" fill="#8B6914" />
+                        </svg>
+                  </div>
+                  <div class="balloon balloon-2" [style.transform]="getParallaxTransform(0.05)">
+                        <svg width="36" height="48" viewBox="0 0 48 64" fill="none">
+                              <ellipse cx="24" cy="22" rx="18" ry="22" fill="#0B5D5B" />
+                              <ellipse cx="24" cy="22" rx="10" ry="22" fill="#0A4E4D" opacity="0.4" />
+                              <rect x="20" y="42" width="8" height="4" rx="1" fill="#064241" />
+                              <line x1="20" y1="44" x2="16" y2="54" stroke="#064241" stroke-width="1" />
+                              <line x1="28" y1="44" x2="32" y2="54" stroke="#064241" stroke-width="1" />
+                              <rect x="14" y="54" width="20" height="8" rx="2" fill="#064241" />
+                        </svg>
+                  </div>
+            </div>
+      </div>
+</section>
+<div id="trip">
+      <br>
+      <div id="heading">
+            <h1>Everything you need for the perfect trip</h1>
+      </div>
+      <div id="pop">
+            <!-- Card 1: Collaborative Planning -->
+            <div class="card" style="margin-left: 20%;">
+                  <div class="card-icon-wrapper bg-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                              stroke="white" class="card-icon">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A11.386 11.386 0 0 1 10.089 20M14.214 16.058A9.39 9.39 0 0 0 10.089 20M10.089 20A11.337 11.337 0 0 1 3.5 17.5M10.089 20v-.003c0-1.113-.285-2.16-.786-3.07M9.303 16.927A4.125 4.125 0 0 0 1.5 19.42c0 .916.297 1.764.8 2.457A11.385 11.385 0 0 0 10.089 20ZM18.75 8.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM6.75 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                  </div>
+                  <h3 class="card-title">Collaborative Planning</h3>
+                  <p class="card-desc">Plan together in real-time with your friends and family.</p>
+            </div>
+
+            <!-- Card 2: Smart Itineraries -->
+            <div class="card">
+                  <div class="card-icon-wrapper bg-yellow">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                              stroke="white" class="card-icon">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9.813 15.904L9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.096L15 15l-5.187.904zM19.071 4.929l-.354 2.121-2.121.354 2.121.354.354 2.121.354-2.121 2.121-.354-2.121-.354-.354-2.121zM19.071 15.071l-.354 2.121-2.121.354 2.121.354.354 2.121.354-2.121 2.121-.354-2.121-.354-.354-2.121z" />
+                        </svg>
+                  </div>
+                  <h3 class="card-title">Smart Itineraries</h3>
+                  <p class="card-desc">AI suggests the best places, activities, and experiences just for you.</p>
+            </div>
+
+            <!-- Card 3: Budget & Expenses -->
+            <div class="card">
+                  <div class="card-icon-wrapper bg-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                              stroke="white" class="card-icon">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" />
+                        </svg>
+                  </div>
+                  <h3 class="card-title">Budget & Expenses</h3>
+                  <p class="card-desc">Track, split, and manage expenses in one place seamlessly.</p>
+            </div>
+
+            <!-- Card 4: Offline Access -->
+            <div class="card">
+                  <div class="card-icon-wrapper bg-yellow">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                              stroke="white" class="card-icon">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                        </svg>
+                  </div>
+                  <h3 class="card-title">Offline Access</h3>
+                  <p class="card-desc">Access your trips even without internet. We've got you covered.</p>
+            </div>
+      </div>
+</div>
+<div id="banner-1">
+      <div id="banner-text">
+            <h1 style="color:white;font-weight:500;font-size:1.5rem;">
+                  Ready to start your adventure?
+            </h1>
+            <p style="color:#F5C518">Join thousands of travelers who have already discovered the magic of TripForge.</p>
+            <button routerLink="/register">
+                  Get Started
+                  <span class="arrow">→</span>
+            </button>
+      </div>
+      <img src="https://res.cloudinary.com/djha4r2ys/image/upload/v1779122166/image-removebg-preview_lezys0.png" alt="">
+</div>
+<div id="howitworks" (mousemove)="onMouseMove($event)">
+      <!-- Floating Balloons in How It Works -->
+      <div class="how-balloon balloon-left" [style.transform]="getParallaxTransform(-0.03)">
+            <svg width="60" height="80" viewBox="0 0 48 64" fill="none">
+                  <ellipse cx="24" cy="22" rx="18" ry="22" fill="#F4B52D" />
+                  <ellipse cx="24" cy="22" rx="10" ry="22" fill="#E5A020" opacity="0.4" />
+                  <rect x="20" y="42" width="8" height="4" rx="1" fill="#8B6914" />
+                  <line x1="20" y1="44" x2="16" y2="54" stroke="#8B6914" stroke-width="1" />
+                  <line x1="28" y1="44" x2="32" y2="54" stroke="#8B6914" stroke-width="1" />
+                  <rect x="14" y="54" width="20" height="8" rx="2" fill="#8B6914" />
+            </svg>
+      </div>
+      <div class="how-balloon balloon-right" [style.transform]="getParallaxTransform(0.04)">
+            <svg width="48" height="64" viewBox="0 0 48 64" fill="none">
+                  <ellipse cx="24" cy="22" rx="18" ry="22" fill="#0B5D5B" />
+                  <ellipse cx="24" cy="22" rx="10" ry="22" fill="#0A4E4D" opacity="0.4" />
+                  <rect x="20" y="42" width="8" height="4" rx="1" fill="#064241" />
+                  <line x1="20" y1="44" x2="16" y2="54" stroke="#064241" stroke-width="1" />
+                  <line x1="28" y1="44" x2="32" y2="54" stroke="#064241" stroke-width="1" />
+                  <rect x="14" y="54" width="20" height="8" rx="2" fill="#064241" />
+            </svg>
+      </div>
+      <br><br>
+      <div id="how-title">
+            <h1 style="font-size: 1rem;font-weight: 600; color: #1b5e6f; margin: 0;">
+                  <span style="color:orange"> &#9670;</span> How It Works
+            </h1>
+      </div>
+      <div id="how-title2">
+            <h1 style="color:#1b5e6f;text-align: center;font-size: 2.5rem; margin-top: 1rem; font-weight: 700;">
+                  How TripForge Works<span style="color:#1b5e6f">?</span>
+            </h1>
+            <p style="color:#1b5e6f;text-align: center;font-size: 1rem; margin-top: 0.5rem; opacity: 0.8;">
+                  Plan, collaborate and travel smarter with AI-powered trip management
+            </p>
+      </div>
+
+      <div class="steps-wrapper">
+            <!-- Connecting dashed line path SVG -->
+            <div class="steps-connector-svg-wrapper">
+                  <svg class="steps-connector-svg" viewBox="0 0 1000 200" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path class="connector-dashed-line" d="M 125 65 Q 250 -10, 375 65 T 625 65 T 875 65"
+                              stroke="#F4B52D" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+                        <path class="connector-dashed-line-glow" d="M 125 65 Q 250 -10, 375 65 T 625 65 T 875 65"
+                              stroke="#FFF" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+                  </svg>
+            </div>
+
+            <div class="steps-container">
+                  <!-- Step 1 -->
+                  <div class="step-card-wrapper">
+                        <div class="step-badge">01</div>
+                        <div class="step-card">
+                              <div class="step-illustration">
+                                    <svg viewBox="0 0 100 100" class="card-illustration-svg">
+                                          <!-- Map Fold 1 -->
+                                          <path d="M20,30 L40,25 L40,75 L20,80 Z" fill="#bce1dd" stroke="#0B5D5B"
+                                                stroke-width="1" />
+                                          <!-- Map Fold 2 -->
+                                          <path d="M40,25 L60,35 L60,85 L40,75 Z" fill="#d8eeec" stroke="#0B5D5B"
+                                                stroke-width="1" />
+                                          <!-- Map Fold 3 -->
+                                          <path d="M60,35 L80,30 L80,80 L60,85 Z" fill="#bce1dd" stroke="#0B5D5B"
+                                                stroke-width="1" />
+                                          <!-- Paths/Roads on Map -->
+                                          <path d="M25,50 Q45,45 55,60 T75,55" fill="none" stroke="#F4B52D"
+                                                stroke-dasharray="2 2" stroke-width="1.5" />
+                                          <!-- Pin Shadow -->
+                                          <ellipse cx="50" cy="55" rx="6" ry="2.5" fill="rgba(11, 93, 91, 0.25)" />
+                                          <!-- Pin -->
+                                          <g transform="translate(0, -5)">
+                                                <path d="M50,55 C46,51 44,45 44,41 C44,35 48.5,31 50,31 C51.5,31 56,35 56,41 C56,45 54,51 50,55 Z"
+                                                      fill="#F4B52D" stroke="#E5A020" stroke-width="1" />
+                                                <circle cx="50" cy="41" r="3.5" fill="#FFF" />
+                                          </g>
+                                    </svg>
+                              </div>
+                              <h3 class="step-title">Create Your Journey</h3>
+                              <p class="step-desc">Choose your destination, dates, budget, and travel preferences.</p>
+                        </div>
+                  </div>
+
+                  <!-- Step 2 -->
+                  <div class="step-card-wrapper">
+                        <div class="step-badge">02</div>
+                        <div class="step-card">
+                              <div class="step-illustration">
+                                    <svg viewBox="0 0 100 100" class="card-illustration-svg">
+                                          <!-- Person 1 (Left) -->
+                                          <g transform="translate(-10, 5)">
+                                                <circle cx="40" cy="42" r="10" fill="#E5A020" opacity="0.85" />
+                                                <path d="M25,75 C25,62 30,55 40,55 C50,55 55,62 55,75 Z"
+                                                      fill="#0B5D5B" />
+                                          </g>
+                                          <!-- Person 2 (Right) -->
+                                          <g transform="translate(10, 5)">
+                                                <circle cx="60" cy="42" r="10" fill="#E5A020" opacity="0.85" />
+                                                <path d="M45,75 C45,62 50,55 60,55 C70,55 75,62 75,75 Z" fill="#0B5D5B"
+                                                      opacity="0.9" />
+                                          </g>
+                                          <!-- Person 3 (Center Foreground) -->
+                                          <g transform="translate(0, 0)">
+                                                <circle cx="50" cy="38" r="11" fill="#F4B52D" />
+                                                <path d="M32,75 C32,60 38,52 50,52 C62,52 68,60 68,75 Z"
+                                                      fill="#083D4A" />
+                                          </g>
+                                          <!-- Plus Bubble -->
+                                          <circle cx="72" cy="30" r="8" fill="#F4B52D" stroke="#FFF"
+                                                stroke-width="1.5" />
+                                          <text x="72" y="33" font-size="10" font-weight="900" fill="#083D4A"
+                                                text-anchor="middle">+</text>
+                                    </svg>
+                              </div>
+                              <h3 class="step-title">Invite Your Group</h3>
+                              <p class="step-desc">Invite friends and start collaborating in real time from anywhere.
+                              </p>
+                        </div>
+                  </div>
+
+                  <!-- Step 3 -->
+                  <div class="step-card-wrapper">
+                        <div class="step-badge">03</div>
+                        <div class="step-card">
+                              <div class="step-illustration">
+                                    <svg viewBox="0 0 100 100" class="card-illustration-svg">
+                                          <!-- Robot Body -->
+                                          <rect x="35" y="55" width="30" height="22" rx="6" fill="#d8eeec"
+                                                stroke="#0B5D5B" stroke-width="1.5" />
+                                          <!-- Screen/Face -->
+                                          <rect x="28" y="28" width="44" height="32" rx="12" fill="#0B5D5B"
+                                                stroke="#083D4A" stroke-width="1.5" />
+                                          <rect x="33" y="33" width="34" height="22" rx="8" fill="#083D4A" />
+                                          <!-- Glowing Eyes -->
+                                          <circle cx="43" cy="44" r="3.5" fill="#F4B52D"></circle>
+                                          <circle cx="57" cy="44" r="3.5" fill="#F4B52D"></circle>
+                                          <!-- Antenna -->
+                                          <line x1="50" y1="28" x2="50" y2="18" stroke="#0B5D5B" stroke-width="2.5" />
+                                          <circle cx="50" cy="16" r="4.5" fill="#F4B52D" />
+                                          <!-- Sparks/Stars -->
+                                          <path d="M22,25 L24,20 L26,25 L31,27 L26,29 L24,34 L22,29 L17,27 Z"
+                                                fill="#F4B52D" />
+                                          <path d="M74,20 L75,17 L76,20 L79,21 L76,22 L75,25 L74,22 L71,21 Z"
+                                                fill="#F4B52D" />
+                                    </svg>
+                              </div>
+                              <h3 class="step-title">AI Builds Your Plan</h3>
+                              <p class="step-desc">Our AI creates the perfect itinerary with activities, hotels and
+                                    more.</p>
+                        </div>
+                  </div>
+
+                  <!-- Step 4 -->
+                  <div class="step-card-wrapper">
+                        <div class="step-badge">04</div>
+                        <div class="step-card">
+                              <div class="step-illustration">
+                                    <svg viewBox="0 0 100 100" class="card-illustration-svg">
+                                          <!-- Passport (Back Layer) -->
+                                          <g transform="translate(48, 28) rotate(15)">
+                                                <rect x="0" y="0" width="26" height="38" rx="3" fill="#0B5D5B"
+                                                      stroke="#083D4A" stroke-width="1.5" />
+                                                <circle cx="13" cy="19" r="6" fill="none" stroke="#F4B52D"
+                                                      stroke-width="1" />
+                                                <text x="13" y="32" font-size="4" fill="#F4B52D" text-anchor="middle"
+                                                      letter-spacing="0.5">PASSPORT</text>
+                                          </g>
+                                          <!-- Suitcase (Front Layer) -->
+                                          <g transform="translate(18, 36)">
+                                                <!-- Handle -->
+                                                <rect x="18" y="-8" width="16" height="12" rx="3" fill="none"
+                                                      stroke="#8B6914" stroke-width="3.5" />
+                                                <!-- Body -->
+                                                <rect x="0" y="0" width="52" height="42" rx="8" fill="#F4B52D"
+                                                      stroke="#E5A020" stroke-width="1.5" />
+                                                <!-- Straps/Details -->
+                                                <rect x="10" y="0" width="6" height="42" fill="#E5A020" />
+                                                <rect x="36" y="0" width="6" height="42" fill="#E5A020" />
+                                                <!-- Protective Corners -->
+                                                <circle cx="4" cy="4" r="3" fill="#8B6914" />
+                                                <circle cx="48" cy="4" r="3" fill="#8B6914" />
+                                                <circle cx="4" cy="38" r="3" fill="#8B6914" />
+                                                <circle cx="48" cy="38" r="3" fill="#8B6914" />
+                                          </g>
+                                          <!-- Ticket (Sticking out) -->
+                                          <g transform="translate(12, 22) rotate(-25)">
+                                                <rect x="0" y="0" width="30" height="16" rx="2" fill="#FFF"
+                                                      stroke="#E5A020" stroke-width="1" />
+                                                <line x1="22" y1="0" x2="22" y2="16" stroke="#E5A020"
+                                                      stroke-dasharray="2 2" stroke-width="1" />
+                                                <circle cx="6" cy="8" r="2.5" fill="#F4B52D" />
+                                                <rect x="11" y="6" width="8" height="2" fill="#0B5D5B" />
+                                                <rect x="11" y="9" width="6" height="1.5" fill="#0B5D5B" />
+                                          </g>
+                                    </svg>
+                              </div>
+                              <h3 class="step-title">Travel Together</h3>
+                              <p class="step-desc">Stay organized, track expenses, and make unforgettable memories.</p>
+                        </div>
+                  </div>
+            </div>
+      </div>
+</div>
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-section">
+      <br><br>
+      <div class="section-badge">Pricing</div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-desc">Choose the perfect plan for your next adventure</p>
+
+      <div class="pricing-grid">
+            <!-- Card 1 -->
+            <div class="pricing-card">
+                  <h3 class="plan-name">Explorer Plan</h3>
+                  <div class="plan-price">$0<span>/ lifetime</span></div>
+                  <p class="plan-tagline">Perfect for solo travelers planning simple trips.</p>
+                  <ul class="plan-features">
+                        <li><span>✓</span> Up to 3 active trips</li>
+                        <li><span>✓</span> Basic AI itineraries</li>
+                        <li><span>✓</span> Single-device sync</li>
+                        <li><span>✓</span> Standard support</li>
+                  </ul>
+                  <button class="pricing-btn" routerLink="/register">Get Started</button>
+            </div>
+
+            <!-- Card 2 (Pro) -->
+            <div class="pricing-card pro-plan">
+                  <div class="pro-badge">Popular</div>
+                  <h3 class="plan-name">Forge Pro Plan</h3>
+                  <div class="plan-price">$9<span>/ month</span></div>
+                  <p class="plan-tagline">For ultimate collaboration and smart itineraries.</p>
+                  <ul class="plan-features">
+                        <li><span>✓</span> Unlimited active trips</li>
+                        <li><span>✓</span> Advanced multi-stop AI routing</li>
+                        <li><span>✓</span> Real-time friend collaboration</li>
+                        <li><span>✓</span> Full offline access support</li>
+                        <li><span>✓</span> Premium dedicated support</li>
+                  </ul>
+                  <button class="pricing-btn pro-btn" routerLink="/register">Go Pro</button>
+            </div>
+      </div>
+</section>
+<br><br>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+      <br><br>
+      <div class="contact-container">
+            <div class="contact-info">
+                  <div class="section-badge badge-left">Contact Us</div>
+                  <h2 class="section-title align-left">Have questions?<br>Let's connect!</h2>
+                  <p class="section-desc align-left">We're here to help you get the most out of your TripForge experience.</p>
+                  
+                  <div class="info-items">
+                        <div class="info-item">
+                              <span class="info-icon">📍</span>
+                              <div class="info-text">
+                                    <strong>Our Headquarters</strong>
+                                    <span>San Francisco, California</span>
+                              </div>
+                        </div>
+                        <div class="info-item">
+                              <span class="info-icon">✉️</span>
+                              <div class="info-text">
+                                    <strong>Email Support</strong>
+                                    <span>hello&#64;tripforge.com</span>
+                              </div>
+                        </div>
+                  </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                  <form class="contact-form">
+                        <div class="form-group">
+                              <label>Full Name</label>
+                              <input type="text" placeholder="John Doe" required />
+                        </div>
+                        <div class="form-group">
+                              <label>Email Address</label>
+                              <input type="email" placeholder="john@example.com" required />
+                        </div>
+                        <div class="form-group">
+                              <label>Message</label>
+                              <textarea rows="4" placeholder="How can we help you plan your next adventure?" required></textarea>
+                        </div>
+                        <button type="submit" class="contact-btn">Send Message <span>→</span></button>
+                  </form>
+            </div>
+      </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-section">
+      <div class="footer-container">
+            <p>&copy; 2026 TripForge. Plan Together. Travel Smart.</p>
+      </div>
+</footer>
